@@ -95,7 +95,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#4b0a35}
  <button id="ini"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i><b>Toca para encender</b><span>Con sonido se ve mejor</span></button>
  <div id="aviso" role="status" hidden></div>
 </main>
-<script src="config.js?v=11"></script>
+<script src="config.js?v=12"></script>
 <script>
 const C=window.TARJETA,$=i=>document.getElementById(i),app=$('app');
 document.documentElement.style.setProperty('--h',C.color);
@@ -215,6 +215,8 @@ $('ar').onclick=async()=>{if(st)return salir();
  try{if(!navigator.mediaDevices)throw{name:'https'};st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('cam').srcObject=st;await $('cam').play();await per;
  app.classList.add('ar');$('ar').textContent='Salir';addEventListener('deviceorientation',giro);aviso('Arrástralo hasta una mesa o el piso')}
  catch(e){st&&salir();aviso(e.name==='https'?'La cámara necesita un enlace https':e.name==='NotAllowedError'?'Permite la cámara para verlo en tu espacio':'No encontré una cámara disponible')}};
+// Con blog en config.js, el botón abre el blog en vez de la cámara
+if(window.TARJETA.blog){$('ar').textContent='Leer mi blog';$('ar').onclick=()=>{location.href=window.TARJETA.blog}}
 $('fijar').onclick=()=>{if(fijo)return soltar();if(!ult)return aviso('Este dispositivo no tiene giroscopio disponible');fijo={a:ult.alpha,b:ult.beta};$('fijar').textContent='Soltar';$('fijar').setAttribute('aria-pressed','true')};
 $('tam').oninput=e=>{z=+e.target.value;pinta()};
 const pt=new Map();let d0,z0;S.onpointerdown=e=>{tocando=true;S.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);d0=0};
