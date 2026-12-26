@@ -10,10 +10,8 @@ window.TARJETA = {
   color: "#ff5cae",          // color del holograma
   redes: { instagram: "https://www.instagram.com/alevieraorellana/", whatsapp: "https://wa.me/15712430390", facebook: "https://www.facebook.com/alevieraorellana", tiktok: "https://www.tiktok.com/@alevieraorellana" }, // enlaces completos https://
   vistas: ["medios/pose.webp"], // foto de la misma pose: se ve hasta que carga el video
-  video: "medios/holograma.mp4?v=3",                 // video de cuerpo entero ya preparado; vacío = usa las fotos
+  video: "medios/pose-labial.mp4", // cuerpo entero: 10 s de pose y después el labial; se repite solo
   retrato: "",                  // vacío = siempre cuerpo entero; "medios/cara.webp" = retrato al hablar
-  // espera: si nadie toca nada por estos segundos, se reproduce una vez este video
-  espera: { segundos: 10, video: "medios/espera.mp4" },
   // audio: su voz real en mp3 ("medios/saludo.mp3"). Vacío = solo aparece el texto.
   // video (opcional): cuerpo entero moviendo los labios, ya sin fondo.
   saludo: { audio: "medios/saludo.mp3", video: "medios/saludo.mp4", texto: "Hola, qué gusto conocerte. Toca una pregunta y te cuento." },
