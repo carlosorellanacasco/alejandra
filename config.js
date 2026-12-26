@@ -7,7 +7,7 @@ window.TARJETA = {
   telefono: "+15712430390",              // con código de país: "+1..."
   email: "",
   web: "",                   // su página oficial de Mary Kay
-  color: "#ffb3d1",          // color del holograma
+  color: "#ff5cae",          // color del holograma
   redes: { instagram: "https://www.instagram.com/alevieraorellana/", whatsapp: "https://wa.me/15712430390", facebook: "https://www.facebook.com/alevieraorellana", tiktok: "https://www.tiktok.com/@alevieraorellana" }, // enlaces completos https://
   vistas: ["medios/pose.webp"], // foto de la misma pose: se ve hasta que carga el video
   video: "medios/holograma.mp4?v=3",                 // video de cuerpo entero ya preparado; vacío = usa las fotos

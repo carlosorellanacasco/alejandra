@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#b8356c"><title>Alejandra Viera Orellana · Mary Kay</title>
+<meta name="theme-color" content="#f9c6d9"><title>Alejandra Viera Orellana · Mary Kay</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
@@ -44,11 +44,38 @@ footer{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 16px calc(e
 [hidden]{display:none!important}
 @media(max-height:640px){#stage{bottom:205px;top:15%}#txt{min-height:42px;font-size:calc(14px/var(--z))}h1{font-size:calc(34px*var(--n)/var(--z))}}
 @media(prefers-reduced-motion:reduce){#redes a{animation:none}}
+/* Estilo claro: rosado luminoso, curvas doradas y base de luz */
+html,body{background:#f7bcd2;color:#4b0a35}
+#app{background:radial-gradient(60% 22% at 58% 6%,#fff6f9,#fff0 100%),radial-gradient(70% 20% at 45% 80%,#ffeef3,#fff0 100%),radial-gradient(45% 30% at 0% 45%,#ee9bbb,#ee9bbb00 100%),radial-gradient(45% 32% at 100% 52%,#ea93b5,#ea93b500 100%),linear-gradient(#fbd3e0,#f9c0d5 45%,#fbd5e1 75%,#f3a9c4)}
+.oro{position:absolute;left:0;width:100%;pointer-events:none;overflow:visible}
+.oro path{fill:none;vector-effect:non-scaling-stroke}
+.ar .oro,.ar .chispa{display:none}
+header{text-shadow:0 0 14px #fff8}
+h1{color:#9d0040}header p{font-weight:700;color:#4b0a35}
+.beam{width:min(74%,300px);height:88%;opacity:1;clip-path:none;background:none}
+.beam svg{width:100%;height:100%;overflow:visible}
+.base{width:min(68%,290px);height:62px;border:2px solid #ffd9ec;background:radial-gradient(ellipse at center,#fff 0,#ff9fd0 9%,#ff9fd000 24%),repeating-radial-gradient(ellipse at center,#fff0 0 11px,#ffe3f1 12px 13.5px),radial-gradient(ellipse at center,#f56bb0,#d8407f 60%,#b92c69);background-size:100% 100%;box-shadow:0 0 10px 1px #fff,0 0 34px 6px #ff6fb5,0 14px 30px -8px #e0508f}
+.base::before,.base::after{content:"";position:absolute;width:74px;height:20px;border-radius:50%;background:radial-gradient(closest-side,#fff,#ffb9dc99 35%,#fff0)}
+.base::before{left:-26px;top:20px}.base::after{right:-26px;top:20px}
+.chispa{position:absolute;bottom:40px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px #ff8cc6;opacity:0;animation:ch 4s ease-out infinite}
+@keyframes ch{15%{opacity:.95}to{opacity:0;transform:translateY(-150px)}}
+#redes a{background:linear-gradient(#fff,#fff2f7);color:#b3004a;border-radius:16px;box-shadow:0 6px 16px -4px #d9558a88}
+#txt{min-height:4.2em;align-items:center;color:#4b0a35;text-shadow:0 0 8px #ffe6ef,0 0 3px #ffe6ef}
+#preg button,.sec{background:linear-gradient(#fff,#fff0f5);color:#ad0048;border:1.5px solid #b8104f;font-weight:700;box-shadow:0 5px 14px -6px #d9558a88}
+#preg button[aria-pressed=true],#guardar{background:linear-gradient(#d3125f,#b0004a);color:#fff;border:1.5px solid #ffe3ee;box-shadow:0 7px 16px -5px #c2185b99}
+#ini{background:#fde3ecd9;color:#9d0040}
+#ini i{border-color:#c2185b;color:#c2185b;background:#fffc;box-shadow:0 0 40px -4px #ff5fa8}
+#ini span{color:#4b0a35;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#4b0a35}
+.ar h1,.ar header p,.ar #txt{color:#fff;text-shadow:0 2px 10px #000,0 0 3px #000}
+@media(min-height:740px){footer{padding-bottom:calc(env(safe-area-inset-bottom) + 46px)}}
+@media(prefers-reduced-motion:reduce){.chispa{animation:none;opacity:.8}}
 </style></head><body>
 <main id="app">
  <video id="cam" playsinline muted></video>
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="oro"><stop stop-color="#d99a63"/><stop offset=".35" stop-color="#ffe9c4"/><stop offset=".6" stop-color="#e0a06c"/><stop offset="1" stop-color="#ffdcae"/></linearGradient><linearGradient id="haz" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#ffd3e8" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg><svg class="oro" style="top:0;height:9.5%" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M-1 18 C8 6 20 3 43 -1" stroke="#fff" stroke-opacity=".75" stroke-width="5"/><path d="M-1 18 C8 6 20 3 43 -1" stroke="url(#oro)" stroke-width="2"/><path d="M-1 21 C9 9 22 5 50 -1" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/></svg><svg class="oro" style="bottom:0;height:11%" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d="M-1 15 C22 5 40 22 62 19 C80 17 92 10 101 0" stroke="#fff" stroke-opacity=".75" stroke-width="5"/><path d="M-1 15 C22 5 40 22 62 19 C80 17 92 10 101 0" stroke="url(#oro)" stroke-width="2"/><path d="M46 23 C70 21 88 16 101 4" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/></svg>
  <header><h1 id="nom"></h1><p id="car"></p></header>
- <div id="stage"><div class="beam"></div><div class="base"></div><canvas id="holo" width="720" height="1280" role="img" aria-label="Holograma."></canvas></div>
+ <div id="stage"><div class="beam"><svg viewBox="0 0 100 200" preserveAspectRatio="none"><path fill="url(#haz)" d="M0 0H100L70 200H30Z"/><path stroke="url(#haz)" stroke-width="3" fill="none" vector-effect="non-scaling-stroke" d="M0 0L30.1 200M100 0L69.9 200"/></svg></div><div class="base"></div><canvas id="holo" width="720" height="1280" role="img" aria-label="Holograma."></canvas></div>
  <nav id="redes" aria-label="Redes sociales"></nav>
  <footer>
   <p id="txt" aria-live="polite"></p><div id="preg"></div>
@@ -58,7 +85,7 @@ footer{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 16px calc(e
  <button id="ini"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i><b>Toca para encender</b><span>Con sonido se ve mejor</span></button>
  <div id="aviso" role="status" hidden></div>
 </main>
-<script src="config.js?v=8"></script>
+<script src="config.js?v=9"></script>
 <script>
 const C=window.TARJETA,$=i=>document.getElementById(i),app=$('app');
 document.documentElement.style.setProperty('--h',C.color);
@@ -131,11 +158,11 @@ if(gl){const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compi
  float rim=M*smoothstep(.02,.6,A*(1.-g1)*1.4),sc=.985+.015*sin(v.y*1280.*.8+t*6.);
  float fl=.99+.01*sin(t*17.)*sin(t*4.3)+e*.10;
  float pie=smoothstep(.62,1.,v.y);col+=c*pie*.07*A*(1.-y);           // luz de la base
- col=(col*sc+c*rim*.4)*A*fl;
- float halo=M*(g1*.24+g2*.26)*(1.-A);col+=c*halo;
+ col=mix(col*sc,mix(c,vec3(1.),.35),min(1.,rim*.75))*A*fl;
+ float halo=M*(g1*.24+g2*.26)*(1.-A);halo*=1.7;col+=c*halo;
  float y0=1.-r*1.05,vis=smoothstep(y0-.02,y0+.02,v.y),fr=smoothstep(.018,0.,abs(v.y-y0))*step(r,.99);
  float gr=h(floor(v*vec2(360.,640.))+floor(t*20.));col*=vis*(1.+(gr-.5)*.06);col+=c*fr*g2*2.2;
- float al=clamp(A*.985*vis+halo*.55*vis+fr*g2,0.,1.);gl_FragColor=vec4(min(col,vec3(1.)),al);}`));
+ float al=clamp(A*.985*vis+min(1.,halo)*vis+fr*g2,0.,1.);gl_FragColor=vec4(min(col,vec3(1.)),al);}`));
  gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'p');const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
  for(const k of'trecxyk')U[k]=gl.getUniformLocation(P,k);const h=parseInt(C.color.slice(1),16);gl.uniform3f(U.c,(h>>16)/255,(h>>8&255)/255,(h&255)/255)}else aviso('Este navegador no soporta el holograma');
@@ -155,11 +182,12 @@ let en=0,msA=0,salto=0,tex=false,tR=null,conVid=false;function cuadro(ms){const 
  if(!tex)return;gl.uniform1f(U.x,src===sil?gl1:0);gl.uniform1f(U.y,src===sil?cara:0);
  gl.uniform1f(U.t,t%600);gl.uniform1f(U.e,en);gl.uniform1f(U.r,tR===null?0:Math.min(1,(ms-tR)/550));gl.drawArrays(gl.TRIANGLES,0,3)}
 requestAnimationFrame(cuadro);
+for(let i=0;i<26;i++){const c=document.createElement('i'),a=Math.random()*2-1,w=1+Math.random()*2.5;c.className='chispa';c.style.cssText=`left:${50+a*34}%;width:${w}px;height:${w}px;animation-delay:${-Math.random()*4}s;animation-duration:${3+Math.random()*3}s`;$('stage').insertBefore(c,$('holo'))}
 // Celulares con la letra agrandada: se mide cuánto agranda y se compensa (deja hasta 10 % más grande); el nombre se achica si no entra
 function ajustar(){const R=document.documentElement.style,p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;font:100px/1em sans-serif';p.textContent='A';document.body.append(p);
  const z=p.offsetHeight/100;p.remove();R.setProperty('--z',Math.max(1,z/1.1));const h=$('nom'),w=document.querySelector('header');
  for(let n=1;n>=.45;n-=.05){R.setProperty('--n',n);if(h.scrollWidth<=h.clientWidth+1&&w.offsetTop+w.offsetHeight<=innerHeight*.17)break}
- $('stage').style.top=Math.round(Math.max(innerHeight*.12,w.offsetTop+w.offsetHeight-innerHeight*.012))+'px'}
+ $('stage').style.top=Math.round(Math.max(innerHeight*.12,w.offsetTop+w.offsetHeight-innerHeight*.012))+'px';$('stage').style.bottom=document.querySelector('footer').offsetHeight+4+'px'}
 ajustar();addEventListener('resize',ajustar);document.fonts&&document.fonts.ready.then(ajustar);
 $('ini').onclick=()=>{$('ini').hidden=true;t0=performance.now();audioCtx();vid&&vid.play().catch(()=>{});decir(C.saludo)};
 // En mi espacio: cámara de fondo, arrastrar, pellizcar, fijar con giroscopio
