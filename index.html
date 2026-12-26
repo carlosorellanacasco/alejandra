@@ -85,7 +85,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#4b0a35}
  <button id="ini"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i><b>Toca para encender</b><span>Con sonido se ve mejor</span></button>
  <div id="aviso" role="status" hidden></div>
 </main>
-<script src="config.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <script>
 const C=window.TARJETA,$=i=>document.getElementById(i),app=$('app');
 document.documentElement.style.setProperty('--h',C.color);
@@ -102,7 +102,7 @@ for(const[k,u]of Object.entries(C.redes)){if(!u)continue;const a=document.create
  a.href=u||'#';if(u){a.target='_blank';a.rel='noopener'}else{a.className='off';a.onclick=e=>{e.preventDefault();aviso('Falta el enlace de '+k+' en config.js')}}$('redes').append(a)}
 // Contacto
 const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
-function vcard(){const L=['BEGIN:VCARD','VERSION:3.0',`N:${esc(C.apellido)};${esc(C.nombre)};;;`,`FN:${esc(full)}`,`ORG:${esc(C.empresa)}`,`TITLE:${esc(C.cargo)}`];
+function vcard(){const L=['BEGIN:VCARD','VERSION:3.0',`N:${esc(C.apellido)};${esc(C.nombre)};;;`,`FN:${esc(full)}`,`ORG:${esc(C.empresa)}`,...(C.cargo?[`TITLE:${esc(C.cargo)}`]:[])];
  if(C.telefono)L.push('TEL;TYPE=CELL:'+C.telefono);if(C.email)L.push('EMAIL:'+C.email);if(C.web)L.push('URL:'+C.web);
  for(const u of Object.values(C.redes))if(u)L.push('URL:'+u);return L.concat('END:VCARD','').join('\r\n')}
 $('guardar').onclick=()=>{if(!C.telefono&&!C.email)return aviso('Falta tu teléfono o email en config.js');
@@ -116,9 +116,11 @@ let hv=null,hvA=null;
 const cola=[];
 for(const o of[C.saludo,...C.preguntas])if(o.video){const v=document.createElement('video');Object.assign(v,{muted:true,playsInline:true,preload:'auto'});v.setAttribute('playsinline','');v.onerror=()=>{o.v=null};o.v=v;cola.push([v,o.video])}
 // Espera: tras un rato sin tocar nada, se reproduce una vez el video de espera y vuelve a la pose
-let ev=null,evOn=false,evT=0;const E=C.espera;
-if(E&&E.video){ev=document.createElement('video');Object.assign(ev,{muted:true,playsInline:true,preload:'auto'});cola.push([ev,E.video]);ev.setAttribute('playsinline','');ev.onerror=()=>{ev=null};ev.onended=()=>{evOn=false;evT=performance.now()}}
+let ev=null,evOn=false,evT=0,evIni=0,evMal=0,cebado=false;const E=C.espera,espS=()=>(E.segundos||10)*1000;
+if(E&&E.video){ev=document.createElement('video');Object.assign(ev,{muted:true,playsInline:true,preload:'auto'});cola.push([ev,E.video]);ev.setAttribute('playsinline','');ev.onerror=()=>{evOn=false;evT=performance.now();if(evMal++<5)setTimeout(()=>ev.load(),1500)};ev.onended=()=>{evOn=false;evT=performance.now()}}
 (async()=>{for(const[v,u]of cola){try{const q=await fetch(u);if(!q.ok)throw 0;v.src=URL.createObjectURL(await q.blob())}catch{v.src=u}if(v===hv&&!au.paused)v.play().catch(()=>{})}})();
+// Muchos celulares no cargan un video hasta que arranca: con un toque se arranca y se pausa, para tenerlo listo
+addEventListener('click',()=>{if(!ev||cebado||evOn||!ev.src)return;cebado=true;ev.play().then(()=>{if(!evOn){ev.pause();ev.currentTime=0}}).catch(()=>{cebado=false})});
 const toca=()=>{evT=performance.now()};addEventListener('pointerdown',toca,true);addEventListener('keydown',toca,true);
 function decir(o){evOn=false;ev&&ev.pause();$('txt').textContent=o.texto;au.pause();hv&&hv.pause();hv=o.audio&&o.v||null;if(hv){if(hv.currentTime)hv.currentTime=0;hv.play().catch(()=>{})}if(o.audio){hablaHasta=0;au.src=o.audio;au.play().catch(()=>aviso('No se pudo reproducir el audio'))}else hablaHasta=performance.now()+o.texto.length*55}
 C.preguntas.forEach(q=>{const b=document.createElement('button');b.textContent=q.p;b.setAttribute('aria-pressed','false');b.onclick=()=>{[...$('preg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));audioCtx();decir(q)};$('preg').append(b)});
@@ -173,7 +175,10 @@ let en=0,msA=0,salto=0,tex=false,tR=null,conVid=false;function cuadro(ms){const 
  if(h&&!h.ended&&!h.seeking&&au.currentTime<h.duration){const d=au.currentTime-h.currentTime;if(Math.abs(d)>.35&&ms-salto>1000){salto=ms;h.currentTime=au.currentTime}
   const v=Math.abs(d)>.05?1+Math.max(-.2,Math.min(.2,d)):1;if(Math.abs(h.playbackRate-v)>.02)h.playbackRate=v}
  if(!au.paused)evT=ms;
- if(ev&&ev.readyState>1&&!evOn&&t0!==null&&au.paused&&!quieto&&!document.hidden&&ms-evT>(E.segundos||20)*1000){evOn=true;ev.currentTime=0;ev.play().catch(()=>{evOn=false;evT=ms})}
+ if(ev&&ev.src&&!evOn&&t0!==null&&au.paused&&!document.hidden&&ms-evT>espS()){evOn=true;evIni=ms;if(ev.currentTime)ev.currentTime=0;ev.play().catch(()=>{evOn=false;evT=ms-espS()+2000})}
+ // Si no arrancó en 6 s, o el celular lo pausó, se vuelve a intentar
+ if(evOn&&ms-evIni>6000&&ev.readyState<2){evOn=false;ev.load();evT=ms-espS()+2000}
+ if(evOn&&ms-evIni>1500&&ev.paused&&!ev.ended){evOn=false;evT=ms-espS()+2000}
  const act=h||(evOn&&(ev.readyState>1||hvA===ev)&&ev)||null;
  if(act!==hvA){if(vid){if(act)vid.pause();else{vid.currentTime=0;vid.play().catch(()=>{})}}hvA=act}
  // Hasta que haya video se ve la foto de la misma pose; si un cuadro aún no está listo, queda el último
