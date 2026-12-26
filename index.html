@@ -1,26 +1,26 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#12060d"><title>Alejandra Viera Orellana · Mary Kay</title>
+<meta name="theme-color" content="#b8356c"><title>Alejandra Viera Orellana · Mary Kay</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--z:1;--n:1;--h:#7fe9ff;--y:#f6c9a8}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#12060d;color:#fdf4f7;font:500 calc(15px/var(--z))/1.4 Montserrat,system-ui,sans-serif;overflow:hidden}
+html,body{height:100%;background:#a3265c;color:#fdf4f7;font:500 calc(15px/var(--z))/1.4 Montserrat,system-ui,sans-serif;overflow:hidden}
 button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-#app{position:fixed;inset:0;max-width:520px;margin:auto;overflow:hidden;background:radial-gradient(70% 45% at 50% 62%,#47152e,#12060d 75%)}
+#app{position:fixed;inset:0;max-width:520px;margin:auto;overflow:hidden;background:radial-gradient(80% 48% at 50% 42%,#f79abd,#d14a82 62%,#a3265c)}
 #cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .ar #cam{display:block}
-header{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 18px);left:20px;right:20px;text-align:center;pointer-events:none;text-shadow:0 2px 12px #000}
+header{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 18px);left:20px;right:20px;text-align:center;pointer-events:none;text-shadow:0 2px 12px #6d1039}
 h1{font:italic 800 calc(clamp(34px,10.5vw,50px)*var(--n)/var(--z))/1.05 'Playfair Display',Georgia,serif}
 header p{margin-top:6px;font-size:calc(14px/var(--z));text-wrap:balance}
 #stage{position:absolute;left:0;right:0;top:12%;bottom:235px;touch-action:none;transform-origin:50% 100%}
 #holo{position:absolute;left:50%;bottom:26px;height:calc(100% - 26px);aspect-ratio:9/16;transform:translateX(-50%);z-index:2}
-.beam{position:absolute;left:50%;bottom:26px;width:min(78%,330px);height:82%;transform:translateX(-50%);background:linear-gradient(to top,var(--h),transparent 85%);opacity:.13;clip-path:polygon(0 0,100% 0,66% 100%,34% 100%)}
-.base{position:absolute;left:50%;bottom:0;width:min(62%,250px);height:54px;transform:translateX(-50%);border-radius:50%;border:2px solid var(--h);background:repeating-radial-gradient(ellipse at center,#fff0 0 9px,var(--h) 10px 11px),#1d0613a8;box-shadow:0 0 34px -4px var(--h)}
+.beam{position:absolute;left:50%;bottom:26px;width:min(78%,330px);height:82%;transform:translateX(-50%);background:linear-gradient(to top,var(--h),transparent 85%);opacity:.4;clip-path:polygon(0 0,100% 0,66% 100%,34% 100%)}
+.base{position:absolute;left:50%;bottom:0;width:min(62%,250px);height:54px;transform:translateX(-50%);border-radius:50%;border:2px solid var(--h);background:repeating-radial-gradient(ellipse at center,#fff0 0 9px,var(--h) 10px 11px),#7a1743;box-shadow:0 0 34px -4px var(--h)}
 #redes a{position:absolute;z-index:3;width:48px;height:48px;border-radius:14px;background:#fdf4f7;color:#2a0d18;display:grid;place-items:center;animation:f 5s ease-in-out infinite alternate}
 #redes a.off{opacity:.45}
 #redes svg{width:25px;height:25px}
@@ -28,16 +28,16 @@ header p{margin-top:6px;font-size:calc(14px/var(--z));text-wrap:balance}
 #redes a:nth-child(3){left:24px;top:43%;animation-delay:-3s}#redes a:nth-child(4){right:24px;top:41%;animation-delay:-1s}
 @keyframes f{to{transform:translateY(-12px)}}
 footer{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:12px}
-#txt{min-height:63px;display:flex;align-items:end;justify-content:center;text-align:center;text-shadow:0 1px 8px #000,0 0 3px #000;font-weight:700}
+#txt{min-height:63px;display:flex;align-items:end;justify-content:center;text-align:center;text-shadow:0 1px 8px #4a0c28,0 0 3px #4a0c28;font-weight:700}
 #preg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#preg button,.sec{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #ffffff55;background:#1d0a14cc}
-#preg button[aria-pressed=true]{border-color:var(--h);background:#5a1c3b}
+#preg button,.sec{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #ffffff88;background:#7a1743e6}
+#preg button[aria-pressed=true]{border-color:#fff;background:#4a0c28}
 .fila{display:flex;gap:8px}.fila>*{flex:1}
 #guardar{min-height:52px;border:0;border-radius:26px;background:var(--y);color:#2a0d14;font-weight:700}
 .fila .sec{min-height:52px;border-radius:26px}
 #arc{display:none;align-items:center;gap:10px}.ar #arc{display:flex}.ar #redes,.ar #preg{display:none}
 #arc input{flex:1;accent-color:var(--y);height:44px;min-width:0}
-#ini{position:absolute;inset:0;z-index:9;border:0;background:#12060dd9;display:grid;place-content:center;gap:14px;justify-items:center;width:100%}
+#ini{position:absolute;inset:0;z-index:9;border:0;background:#8a1a4ad9;display:grid;place-content:center;gap:14px;justify-items:center;width:100%}
 #ini i{width:86px;height:86px;border-radius:50%;border:2px solid var(--h);display:grid;place-items:center;box-shadow:0 0 40px -6px var(--h)}
 #ini b{font:italic 800 calc(28px/var(--z))/1.15 'Playfair Display',Georgia,serif}
 #aviso{position:absolute;z-index:10;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 14px);padding:13px 16px;border-radius:14px;background:#fdf4f7;color:#2a0d18;text-align:center;font-weight:700}
@@ -126,16 +126,16 @@ if(gl){const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compi
  vec4 q=T(p);float A=q.a,g1=0.,g2=0.;
  for(int i=0;i<12;i++){float a=float(i)*.5236;vec2 d=vec2(cos(a),sin(a)*.5625);g1+=T(p+d*.007).a;g2+=T(p+d*.028).a;}g1/=12.;g2/=12.;
  float l=dot(q.rgb,vec3(.3,.59,.11));vec3 mono=mix(c*.55,vec3(1.),smoothstep(.15,.85,l))*pow(l,1.05)*1.22;
- vec3 col=mix(mono,q.rgb*(.75+c*.4),.24);
+ vec3 col=mix(mono,q.rgb*1.1,.94); // colores reales, apenas un toque de holograma
  float M=mix(1.,smoothstep(.56,.38,v.y)*smoothstep(.92,.80,v.x),y);
- float rim=M*smoothstep(.02,.6,A*(1.-g1)*1.4),sc=.965+.035*sin(v.y*1280.*.8+t*6.);
- float fl=.965+.035*sin(t*17.)*sin(t*4.3)+e*.10;
- float pie=smoothstep(.62,1.,v.y);col+=c*pie*.16*A*(1.-y);           // luz de la base
- col=(col*sc+c*rim*.62)*A*fl;
+ float rim=M*smoothstep(.02,.6,A*(1.-g1)*1.4),sc=.985+.015*sin(v.y*1280.*.8+t*6.);
+ float fl=.99+.01*sin(t*17.)*sin(t*4.3)+e*.10;
+ float pie=smoothstep(.62,1.,v.y);col+=c*pie*.07*A*(1.-y);           // luz de la base
+ col=(col*sc+c*rim*.4)*A*fl;
  float halo=M*(g1*.24+g2*.26)*(1.-A);col+=c*halo;
  float y0=1.-r*1.05,vis=smoothstep(y0-.02,y0+.02,v.y),fr=smoothstep(.018,0.,abs(v.y-y0))*step(r,.99);
  float gr=h(floor(v*vec2(360.,640.))+floor(t*20.));col*=vis*(1.+(gr-.5)*.06);col+=c*fr*g2*2.2;
- float al=clamp(A*.90*vis+halo*.55*vis+fr*g2,0.,1.);gl_FragColor=vec4(min(col,vec3(1.)),al);}`));
+ float al=clamp(A*.985*vis+halo*.55*vis+fr*g2,0.,1.);gl_FragColor=vec4(min(col,vec3(1.)),al);}`));
  gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'p');const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
  for(const k of'trecxyk')U[k]=gl.getUniformLocation(P,k);const h=parseInt(C.color.slice(1),16);gl.uniform3f(U.c,(h>>16)/255,(h>>8&255)/255,(h&255)/255)}else aviso('Este navegador no soporta el holograma');
@@ -158,7 +158,8 @@ requestAnimationFrame(cuadro);
 // Celulares con la letra agrandada: se mide cuánto agranda y se compensa (deja hasta 10 % más grande); el nombre se achica si no entra
 function ajustar(){const R=document.documentElement.style,p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;font:100px/1em sans-serif';p.textContent='A';document.body.append(p);
  const z=p.offsetHeight/100;p.remove();R.setProperty('--z',Math.max(1,z/1.1));const h=$('nom'),w=document.querySelector('header');
- for(let n=1;n>=.45;n-=.05){R.setProperty('--n',n);if(h.scrollWidth<=h.clientWidth+1&&w.offsetTop+w.offsetHeight<=innerHeight*.17)break}}
+ for(let n=1;n>=.45;n-=.05){R.setProperty('--n',n);if(h.scrollWidth<=h.clientWidth+1&&w.offsetTop+w.offsetHeight<=innerHeight*.17)break}
+ $('stage').style.top=Math.round(Math.max(innerHeight*.12,w.offsetTop+w.offsetHeight-innerHeight*.012))+'px'}
 ajustar();addEventListener('resize',ajustar);document.fonts&&document.fonts.ready.then(ajustar);
 $('ini').onclick=()=>{$('ini').hidden=true;t0=performance.now();audioCtx();vid&&vid.play().catch(()=>{});decir(C.saludo)};
 // En mi espacio: cámara de fondo, arrastrar, pellizcar, fijar con giroscopio
