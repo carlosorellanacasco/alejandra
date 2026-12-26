@@ -1,7 +1,7 @@
 // ÚNICO archivo que hay que editar. Lo que quede vacío ("") se muestra como pendiente.
 window.TARJETA = {
   nombre: "Alejandra",
-  apellido: "Viera Orellana",
+  apellido: "Viera de Orellana",
   cargo: "",                 // vacío = no se muestra
   empresa: "Mary Kay",
   telefono: "+15712430390",              // con código de país: "+1..."
