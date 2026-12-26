@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12060d"><title>Alejandra Viera Orellana · Mary Kay</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--z:1;--n:1;--h:#7fe9ff;--y:#f6c9a8}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#12060d;color:#fdf4f7;font:500 calc(15px/var(--z))/1.4 Montserrat,system-ui,sans-serif;overflow:hidden}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+#app{position:fixed;inset:0;max-width:520px;margin:auto;overflow:hidden;background:radial-gradient(70% 45% at 50% 62%,#47152e,#12060d 75%)}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.ar #cam{display:block}
+header{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 18px);left:20px;right:20px;text-align:center;pointer-events:none;text-shadow:0 2px 12px #000}
+h1{font:italic 800 calc(clamp(34px,10.5vw,50px)*var(--n)/var(--z))/1.05 'Playfair Display',Georgia,serif}
+header p{margin-top:6px;font-size:calc(14px/var(--z));text-wrap:balance}
+#stage{position:absolute;left:0;right:0;top:12%;bottom:235px;touch-action:none;transform-origin:50% 100%}
+#holo{position:absolute;left:50%;bottom:26px;height:calc(100% - 26px);aspect-ratio:9/16;transform:translateX(-50%);z-index:2}
+.beam{position:absolute;left:50%;bottom:26px;width:min(78%,330px);height:82%;transform:translateX(-50%);background:linear-gradient(to top,var(--h),transparent 85%);opacity:.13;clip-path:polygon(0 0,100% 0,66% 100%,34% 100%)}
+.base{position:absolute;left:50%;bottom:0;width:min(62%,250px);height:54px;transform:translateX(-50%);border-radius:50%;border:2px solid var(--h);background:repeating-radial-gradient(ellipse at center,#fff0 0 9px,var(--h) 10px 11px),#1d0613a8;box-shadow:0 0 34px -4px var(--h)}
+#redes a{position:absolute;z-index:3;width:48px;height:48px;border-radius:14px;background:#fdf4f7;color:#2a0d18;display:grid;place-items:center;animation:f 5s ease-in-out infinite alternate}
+#redes a.off{opacity:.45}
+#redes svg{width:25px;height:25px}
+#redes a:nth-child(1){left:16px;top:27%}#redes a:nth-child(2){right:16px;top:24%;animation-delay:-2s}
+#redes a:nth-child(3){left:24px;top:43%;animation-delay:-3s}#redes a:nth-child(4){right:24px;top:41%;animation-delay:-1s}
+@keyframes f{to{transform:translateY(-12px)}}
+footer{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:12px}
+#txt{min-height:63px;display:flex;align-items:end;justify-content:center;text-align:center;text-shadow:0 1px 8px #000,0 0 3px #000;font-weight:700}
+#preg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#preg button,.sec{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #ffffff55;background:#1d0a14cc}
+#preg button[aria-pressed=true]{border-color:var(--h);background:#5a1c3b}
+.fila{display:flex;gap:8px}.fila>*{flex:1}
+#guardar{min-height:52px;border:0;border-radius:26px;background:var(--y);color:#2a0d14;font-weight:700}
+.fila .sec{min-height:52px;border-radius:26px}
+#arc{display:none;align-items:center;gap:10px}.ar #arc{display:flex}.ar #redes,.ar #preg{display:none}
+#arc input{flex:1;accent-color:var(--y);height:44px;min-width:0}
+#ini{position:absolute;inset:0;z-index:9;border:0;background:#12060dd9;display:grid;place-content:center;gap:14px;justify-items:center;width:100%}
+#ini i{width:86px;height:86px;border-radius:50%;border:2px solid var(--h);display:grid;place-items:center;box-shadow:0 0 40px -6px var(--h)}
+#ini b{font:italic 800 calc(28px/var(--z))/1.15 'Playfair Display',Georgia,serif}
+#aviso{position:absolute;z-index:10;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 14px);padding:13px 16px;border-radius:14px;background:#fdf4f7;color:#2a0d18;text-align:center;font-weight:700}
+[hidden]{display:none!important}
+@media(max-height:640px){#stage{bottom:205px;top:15%}#txt{min-height:42px;font-size:calc(14px/var(--z))}h1{font-size:calc(34px*var(--n)/var(--z))}}
+@media(prefers-reduced-motion:reduce){#redes a{animation:none}}
+</style></head><body>
+<main id="app">
+ <video id="cam" playsinline muted></video>
+ <header><h1 id="nom"></h1><p id="car"></p></header>
+ <div id="stage"><div class="beam"></div><div class="base"></div><canvas id="holo" width="720" height="1280" role="img" aria-label="Holograma."></canvas></div>
+ <nav id="redes" aria-label="Redes sociales"></nav>
+ <footer>
+  <p id="txt" aria-live="polite"></p><div id="preg"></div>
+  <div id="arc"><label for="tam">Tamaño</label><input id="tam" type="range" min=".4" max="1.8" step=".01" value="1"><button class="sec" id="fijar" aria-pressed="false">Fijar aquí</button></div>
+  <div class="fila"><button id="guardar">Guardar contacto</button><button class="sec" id="ar">Ver en mi espacio</button></div>
+ </footer>
+ <button id="ini"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i><b>Toca para encender</b><span>Con sonido se ve mejor</span></button>
+ <div id="aviso" role="status" hidden></div>
+</main>
+<script src="config.js?v=8"></script>
+<script>
+const C=window.TARJETA,$=i=>document.getElementById(i),app=$('app');
+document.documentElement.style.setProperty('--h',C.color);
+const full=[C.nombre,C.apellido].filter(Boolean).join(' ');
+$('nom').textContent=full;$('car').textContent=[C.cargo,C.empresa].filter(Boolean).join(' · ');document.title=full+' · '+C.empresa;
+let tA;function aviso(t){$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(tA);tA=setTimeout(()=>$('aviso').hidden=true,3800)}
+// Redes
+const IC={instagram:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3"/>',
+whatsapp:'<path d="M4 20l1.2-4A8.3 8.3 0 1 1 8.300 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7.500c-1.500 1-.5 4 1.500 6s5 3 6 1.500l-2-1.700-1.300.8c-1-.4-2.100-1.500-2.500-2.500l.8-1.300z"/>',
+tiktok:'<path d="M13 3h3c.2 2.400 1.700 4 4 4.200v3c-1.500 0-2.900-.4-4-1.200V15a6 6 0 1 1-6-6v3.200A2.900 2.900 0 1 0 13 15z"/>',
+facebook:'<path d="M13.500 21v-8h2.700l.4-3.200h-3.100V7.800c0-.9.3-1.500 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.500-.1-2.400 0-4.100 1.500-4.100 4.200v2.300H7.500V13h2.700v8z"/>',
+youtube:'<path fill-rule="evenodd" d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 3.500v7l6-3.500z"/>'};
+for(const[k,u]of Object.entries(C.redes)){if(!u)continue;const a=document.createElement('a');a.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor">${IC[k]||''}</svg>`;a.setAttribute('aria-label',k);
+ a.href=u||'#';if(u){a.target='_blank';a.rel='noopener'}else{a.className='off';a.onclick=e=>{e.preventDefault();aviso('Falta el enlace de '+k+' en config.js')}}$('redes').append(a)}
+// Contacto
+const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
+function vcard(){const L=['BEGIN:VCARD','VERSION:3.0',`N:${esc(C.apellido)};${esc(C.nombre)};;;`,`FN:${esc(full)}`,`ORG:${esc(C.empresa)}`,`TITLE:${esc(C.cargo)}`];
+ if(C.telefono)L.push('TEL;TYPE=CELL:'+C.telefono);if(C.email)L.push('EMAIL:'+C.email);if(C.web)L.push('URL:'+C.web);
+ for(const u of Object.values(C.redes))if(u)L.push('URL:'+u);return L.concat('END:VCARD','').join('\r\n')}
+$('guardar').onclick=()=>{if(!C.telefono&&!C.email)return aviso('Falta tu teléfono o email en config.js');
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([vcard()],{type:'text/vcard;charset=utf-8'}));a.href=u;a.download=full.replace(/\s+/g,'-')+'.vcf';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000)};
+// Voz
+const au=new Audio();let ac,an,buf,hablaHasta=0;
+function audioCtx(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||webkitAudioContext)();an=ac.createAnalyser();an.fftSize=256;buf=new Uint8Array(an.fftSize);ac.createMediaElementSource(au).connect(an);an.connect(ac.destination);ac.resume()}catch(e){}}
+// Frases con video propio (labios en movimiento): va mudo y sigue el reloj del audio
+let hv=null,hvA=null;
+// Los videos se bajan enteros a memoria, uno tras otro: así saltan al punto de la voz sin trabarse
+const cola=[];
+for(const o of[C.saludo,...C.preguntas])if(o.video){const v=document.createElement('video');Object.assign(v,{muted:true,playsInline:true,preload:'auto'});v.setAttribute('playsinline','');v.onerror=()=>{o.v=null};o.v=v;cola.push([v,o.video])}
+// Espera: tras un rato sin tocar nada, se reproduce una vez el video de espera y vuelve a la pose
+let ev=null,evOn=false,evT=0;const E=C.espera;
+if(E&&E.video){ev=document.createElement('video');Object.assign(ev,{muted:true,playsInline:true,preload:'auto'});cola.push([ev,E.video]);ev.setAttribute('playsinline','');ev.onerror=()=>{ev=null};ev.onended=()=>{evOn=false;evT=performance.now()}}
+(async()=>{for(const[v,u]of cola){try{const q=await fetch(u);if(!q.ok)throw 0;v.src=URL.createObjectURL(await q.blob())}catch{v.src=u}if(v===hv&&!au.paused)v.play().catch(()=>{})}})();
+const toca=()=>{evT=performance.now()};addEventListener('pointerdown',toca,true);addEventListener('keydown',toca,true);
+function decir(o){evOn=false;ev&&ev.pause();$('txt').textContent=o.texto;au.pause();hv&&hv.pause();hv=o.audio&&o.v||null;if(hv){if(hv.currentTime)hv.currentTime=0;hv.play().catch(()=>{})}if(o.audio){hablaHasta=0;au.src=o.audio;au.play().catch(()=>aviso('No se pudo reproducir el audio'))}else hablaHasta=performance.now()+o.texto.length*55}
+C.preguntas.forEach(q=>{const b=document.createElement('button');b.textContent=q.p;b.setAttribute('aria-pressed','false');b.onclick=()=>{[...$('preg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));audioCtx();decir(q)};$('preg').append(b)});
+// Fuente: video sobre negro, o silueta de muestra
+const sil=document.createElement('canvas');sil.width=720;sil.height=1280;const g=sil.getContext('2d');
+const carga=u=>{const i=new Image();i.onerror=()=>aviso('No encuentro '+u);i.src=u;return i},V=C.vistas.map(carga),R=C.retrato?carga(C.retrato):null;
+// Giro completo con 4 fotos: los ángulos que faltan son el espejo de 3/4 y perfil
+const PASOS=[[0,1],[1,1],[2,1],[3,1],[2,-1],[1,-1]];let ang=0,meta=0,prox=0,cara=0,gl1=0,tocando=false;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function foto(i,esp,al,t,z=1){if(!i.complete||!i.naturalWidth||al<=0)return;g.save();g.globalAlpha=al;g.translate(360,1250);g.scale(esp*z,z*(1+Math.sin(t*1.7)*.0025));g.drawImage(i,-360,-1250,720,1280);g.restore()}
+function silueta(t,dt){g.clearRect(0,0,720,1280);g.globalCompositeOperation='lighter';
+ if(listo)meta=ang=0;const hablando=R&&(!au.paused||performance.now()<hablaHasta);if(hablando&&cara<.02||!hablando&&cara>.98)gl1=1;
+ cara+=((hablando?1:0)-cara)*Math.min(1,dt*9);if(hablando){meta=Math.round(ang/6)*6;prox=t+3}
+ else if(V.length>3&&!listo&&!tocando&&!quieto&&t0!==null&&t>prox&&t>t0/1000+3){meta=Math.round(meta)+1;prox=t+(meta%6===0?3.500:.6);gl1=.6}
+ ang+=(meta-ang)*Math.min(1,dt*9);gl1=Math.max(0,gl1-dt*3);
+ const n=Math.floor(ang),f=ang-n,m=f*f*(3-2*f),c=listo?0:1-Math.min(1,cara*1.2);
+ if(V.length<4)foto(V[0],1,c||1,t);else for(const[k,w]of[[n,1-m],[n+1,m]]){const[i,e]=PASOS[((k%6)+6)%6];foto(V[i],e,w*c,t)}
+ if(R)foto(R,1,listo?Math.min(1,cara*2):cara,t,1+en*.012)}
+let src=sil,vid,listo=false;if(C.video){vid=document.createElement('video');Object.assign(vid,{src:C.video,loop:true,muted:true,playsInline:true,preload:'auto'});vid.setAttribute('playsinline','');vid.oncanplay=()=>listo=true;vid.onerror=()=>{vid=null;listo=false;aviso('No encuentro el video del holograma')}}
+// Render del holograma
+const gl=$('holo').getContext('webgl',{premultipliedAlpha:true,alpha:true});let U={},t0=null;
+if(gl){const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
+ gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}'));
+ gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D s;uniform float t,r,e,x,y,k;uniform vec3 c;
+ // k=1: video apilado (arriba la imagen, abajo su silueta). k=0: foto con transparencia.
+ vec4 T(vec2 p){p=clamp(p,0.,1.);if(k<.5)return texture2D(s,p);vec2 a=vec2(p.x,clamp(p.y,.002,.998)*.5);return vec4(texture2D(s,a).rgb,smoothstep(.08,.92,texture2D(s,a+vec2(0.,.5)).r));}
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5);}
+ void main(){vec2 p=v;
+ if(k<.5){float up=1.-p.y;p.x+=sin(t*.75)*.007*up*up+sin(t*1.9+p.y*9.)*.0012*up; // peso del cuerpo y cabello
+  p.y+=sin(t*1.55)*.0022*smoothstep(1.,.3,p.y);p.x=.5+(p.x-.5)*(1.-.006*sin(t*1.55)*smoothstep(.16,.0,abs(p.y-.33)));}
+ p.x+=x*.05*(h(vec2(floor(p.y*38.),floor(t*24.)))-.5);
+ vec4 q=T(p);float A=q.a,g1=0.,g2=0.;
+ for(int i=0;i<12;i++){float a=float(i)*.5236;vec2 d=vec2(cos(a),sin(a)*.5625);g1+=T(p+d*.007).a;g2+=T(p+d*.028).a;}g1/=12.;g2/=12.;
+ float l=dot(q.rgb,vec3(.3,.59,.11));vec3 mono=mix(c*.55,vec3(1.),smoothstep(.15,.85,l))*pow(l,1.05)*1.22;
+ vec3 col=mix(mono,q.rgb*(.75+c*.4),.24);
+ float M=mix(1.,smoothstep(.56,.38,v.y)*smoothstep(.92,.80,v.x),y);
+ float rim=M*smoothstep(.02,.6,A*(1.-g1)*1.4),sc=.965+.035*sin(v.y*1280.*.8+t*6.);
+ float fl=.965+.035*sin(t*17.)*sin(t*4.3)+e*.10;
+ float pie=smoothstep(.62,1.,v.y);col+=c*pie*.16*A*(1.-y);           // luz de la base
+ col=(col*sc+c*rim*.62)*A*fl;
+ float halo=M*(g1*.24+g2*.26)*(1.-A);col+=c*halo;
+ float y0=1.-r*1.05,vis=smoothstep(y0-.02,y0+.02,v.y),fr=smoothstep(.018,0.,abs(v.y-y0))*step(r,.99);
+ float gr=h(floor(v*vec2(360.,640.))+floor(t*20.));col*=vis*(1.+(gr-.5)*.06);col+=c*fr*g2*2.2;
+ float al=clamp(A*.90*vis+halo*.55*vis+fr*g2,0.,1.);gl_FragColor=vec4(min(col,vec3(1.)),al);}`));
+ gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'p');const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
+ for(const k of'trecxyk')U[k]=gl.getUniformLocation(P,k);const h=parseInt(C.color.slice(1),16);gl.uniform3f(U.c,(h>>16)/255,(h>>8&255)/255,(h&255)/255)}else aviso('Este navegador no soporta el holograma');
+let en=0,msA=0,salto=0,tex=false,tR=null,conVid=false;function cuadro(ms){const dt=Math.min(.1,(ms-msA)/1000);msA=ms;requestAnimationFrame(cuadro);if(!gl)return;const t=ms/1000;let q=0;
+ if(an&&!au.paused){an.getByteTimeDomainData(buf);let m=0;for(const x of buf)m=Math.max(m,Math.abs(x-128));q=Math.min(1,m/70)}else if(ms<hablaHasta)q=.35+.3*Math.sin(t*13)*Math.sin(t*5);
+ en+=(q-en)*.25;silueta(t,dt);const h=hv&&!au.paused&&(hv.readyState>1||hvA===hv)?hv:null;
+ // Atraso chico: el video acelera o frena apenas. Solo salta si está muy lejos, y como mucho una vez por segundo
+ if(h&&!h.ended&&!h.seeking&&au.currentTime<h.duration){const d=au.currentTime-h.currentTime;if(Math.abs(d)>.35&&ms-salto>1000){salto=ms;h.currentTime=au.currentTime}
+  const v=Math.abs(d)>.05?1+Math.max(-.2,Math.min(.2,d)):1;if(Math.abs(h.playbackRate-v)>.02)h.playbackRate=v}
+ if(!au.paused)evT=ms;
+ if(ev&&ev.readyState>1&&!evOn&&t0!==null&&au.paused&&!quieto&&!document.hidden&&ms-evT>(E.segundos||20)*1000){evOn=true;ev.currentTime=0;ev.play().catch(()=>{evOn=false;evT=ms})}
+ const act=h||(evOn&&(ev.readyState>1||hvA===ev)&&ev)||null;
+ if(act!==hvA){if(vid){if(act)vid.pause();else{vid.currentTime=0;vid.play().catch(()=>{})}}hvA=act}
+ // Hasta que haya video se ve la foto de la misma pose; si un cuadro aún no está listo, queda el último
+ src=act||(vid&&(conVid||vid.readyState>1)?vid:sil);const ok=src===sil&&V[0].naturalWidth||src!==sil&&src.readyState>1&&!src.seeking;
+ if(ok){try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)}catch(e){return}tex=true;if(src!==sil)conVid=true;gl.uniform1f(U.k,src===sil?0:1);if(t0!==null&&tR===null)tR=ms}
+ if(!tex)return;gl.uniform1f(U.x,src===sil?gl1:0);gl.uniform1f(U.y,src===sil?cara:0);
+ gl.uniform1f(U.t,t%600);gl.uniform1f(U.e,en);gl.uniform1f(U.r,tR===null?0:Math.min(1,(ms-tR)/550));gl.drawArrays(gl.TRIANGLES,0,3)}
+requestAnimationFrame(cuadro);
+// Celulares con la letra agrandada: se mide cuánto agranda y se compensa (deja hasta 10 % más grande); el nombre se achica si no entra
+function ajustar(){const R=document.documentElement.style,p=document.createElement('div');p.style.cssText='position:absolute;visibility:hidden;font:100px/1em sans-serif';p.textContent='A';document.body.append(p);
+ const z=p.offsetHeight/100;p.remove();R.setProperty('--z',Math.max(1,z/1.1));const h=$('nom'),w=document.querySelector('header');
+ for(let n=1;n>=.45;n-=.05){R.setProperty('--n',n);if(h.scrollWidth<=h.clientWidth+1&&w.offsetTop+w.offsetHeight<=innerHeight*.17)break}}
+ajustar();addEventListener('resize',ajustar);document.fonts&&document.fonts.ready.then(ajustar);
+$('ini').onclick=()=>{$('ini').hidden=true;t0=performance.now();audioCtx();vid&&vid.play().catch(()=>{});decir(C.saludo)};
+// En mi espacio: cámara de fondo, arrastrar, pellizcar, fijar con giroscopio
+let st=null,x=0,y=0,z=1,ox=0,oy=0,fijo=null,ult=null;const S=$('stage');
+const pinta=()=>S.style.transform=`translate(${x+ox}px,${y+oy}px) scale(${z})`;
+const giro=e=>{if(e.alpha===null)return;ult=e;if(!fijo)return;let d=((e.alpha-fijo.a+540)%360)-180;const k=app.clientWidth/50;ox=d*k;oy=(e.beta-fijo.b)*k;pinta()};
+function soltar(){fijo=null;x+=ox;y+=oy;ox=oy=0;$('fijar').textContent='Fijar aquí';$('fijar').setAttribute('aria-pressed','false')}
+function salir(){st&&st.getTracks().forEach(t=>t.stop());st=null;$('cam').srcObject=null;app.classList.remove('ar');$('ar').textContent='Ver en mi espacio';removeEventListener('deviceorientation',giro);soltar();x=y=0;z=1;$('tam').value=1;pinta()}
+$('ar').onclick=async()=>{if(st)return salir();
+ const D=window.DeviceOrientationEvent;let per=D&&D.requestPermission?D.requestPermission().catch(()=>0):0;
+ try{if(!navigator.mediaDevices)throw{name:'https'};st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('cam').srcObject=st;await $('cam').play();await per;
+ app.classList.add('ar');$('ar').textContent='Salir';addEventListener('deviceorientation',giro);aviso('Arrástralo hasta una mesa o el piso')}
+ catch(e){st&&salir();aviso(e.name==='https'?'La cámara necesita un enlace https':e.name==='NotAllowedError'?'Permite la cámara para verlo en tu espacio':'No encontré una cámara disponible')}};
+$('fijar').onclick=()=>{if(fijo)return soltar();if(!ult)return aviso('Este dispositivo no tiene giroscopio disponible');fijo={a:ult.alpha,b:ult.beta};$('fijar').textContent='Soltar';$('fijar').setAttribute('aria-pressed','true')};
+$('tam').oninput=e=>{z=+e.target.value;pinta()};
+const pt=new Map();let d0,z0;S.onpointerdown=e=>{tocando=true;S.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);d0=0};
+S.onpointermove=e=>{const a=pt.get(e.pointerId);if(!a)return;const n=[e.clientX,e.clientY];if(!st){if(listo)return;meta=ang=ang-(n[0]-a[0])/70;pt.set(e.pointerId,n);return}
+ if(pt.size===1&&!fijo){x+=n[0]-a[0];y+=n[1]-a[1]}pt.set(e.pointerId,n);
+ if(pt.size===2){const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(!d0){d0=d;z0=z}z=Math.max(.4,Math.min(1.8,z0*d/d0));$('tam').value=z}pinta()};
+S.onpointerup=S.onpointercancel=e=>{pt.delete(e.pointerId);d0=0;if(!pt.size){tocando=false;meta=Math.round(ang);prox=performance.now()/1000+2.500}};
+</script></body></html>
